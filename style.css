@@ -1,0 +1,210 @@
+/* Hyo's public pages: privacy and support. The colours are the app's tokens
+   (docs/PRODUCT.md). The pages are dark like the app. */
+
+:root {
+  --background: #0B1020;
+  --surface: #151B2E;
+  --hairline: #2A3350;
+  --text: #F2F3F7;
+  --text-secondary: #9AA3B8;
+  --accent: #8E9BFF;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", sans-serif;
+  font-size: 106.25%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 4rem;
+}
+
+/* One language at a time once the script has picked one. Without the
+   script both are shown, one under the other. */
+html[data-lang="ar"] article[lang="en"],
+html[data-lang="en"] article[lang="ar"] {
+  display: none;
+}
+
+article {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+}
+
+article[lang="ar"] {
+  line-height: 1.9;
+}
+
+article + article {
+  margin-top: 4rem;
+  border-top: 1px solid var(--hairline);
+}
+
+html[data-lang] article + article {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  margin-bottom: 2.5rem;
+}
+
+.name {
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.bar nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.bar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.bar nav a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+p,
+ul {
+  margin: 0 0 1rem;
+}
+
+ul {
+  padding-inline-start: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+.date {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.short {
+  margin: 1.75rem 0 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* An address or a link is written left to right in both languages. */
+.contact {
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+
+dl {
+  margin: 0;
+}
+
+dt {
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+}
+
+.pages {
+  display: grid;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pages a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pages a:hover {
+  border-color: var(--accent);
+}
+
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--text-secondary);
+}
+
+footer a + a {
+  margin-inline-start: 1rem;
+}
